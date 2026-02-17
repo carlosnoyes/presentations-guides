@@ -1,0 +1,3071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Mastery Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-card-hover: #222230;
+            --accent-primary: #00ff88;
+            --accent-secondary: #00d4ff;
+            --accent-warning: #ffaa00;
+            --accent-purple: #a855f7;
+            --text-primary: #f0f0f5;
+            --text-secondary: #9090a0;
+            --text-muted: #606070;
+            --border-color: #2a2a3a;
+            --gradient-primary: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            --gradient-dark: linear-gradient(180deg, #12121a 0%, #0a0a0f 100%);
+            --shadow-glow: 0 0 60px rgba(0, 255, 136, 0.15);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.08) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-primary);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .nav.open {
+            transform: translateX(0);
+        }
+
+        .nav-toggle {
+            position: fixed;
+            top: 1.5rem;
+            left: 1.5rem;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle:hover {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-toggle span {
+            width: 20px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .nav-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-section {
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-section-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            padding: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent-primary);
+        }
+
+        .nav-link-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            min-width: 1.5rem;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Chapter Styles */
+        .chapter {
+            margin-bottom: 6rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .chapter-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .chapter-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chapter-number::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-primary), transparent);
+            max-width: 100px;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-intro {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 1.2em;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .subsection-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            margin: 2rem 0 1rem;
+        }
+
+        /* Step Lists */
+        .steps {
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.25rem;
+            counter-increment: step;
+        }
+
+        .step::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+        }
+
+        .step:hover::before {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .step strong {
+            color: var(--text-primary);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(0, 255, 136, 0.3);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .info-card.tip {
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .info-card.warning {
+            border-left: 3px solid var(--accent-warning);
+        }
+
+        .info-card.purple {
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .info-card-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card.warning .info-card-title {
+            color: var(--accent-warning);
+        }
+
+        .info-card.purple .info-card-title {
+            color: var(--accent-purple);
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #0d0d14;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: var(--bg-card);
+            padding: 0.75rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .code-header::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .code-content {
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .code-content code {
+            color: var(--text-secondary);
+        }
+
+        .code-content .keyword { color: var(--accent-purple); }
+        .code-content .string { color: var(--accent-primary); }
+        .code-content .comment { color: var(--text-muted); font-style: italic; }
+        .code-content .function { color: var(--accent-secondary); }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: var(--bg-card);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(0, 255, 136, 0.03);
+        }
+
+        /* Workflow Diagrams */
+        .workflow {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .workflow-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .workflow-step {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .workflow-arrow {
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+        }
+
+        .tag.blue {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.2);
+            color: var(--accent-secondary);
+        }
+
+        .tag.purple {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .tag.orange {
+            background: rgba(255, 170, 0, 0.1);
+            border-color: rgba(255, 170, 0, 0.2);
+            color: var(--accent-warning);
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 136, 0.3);
+            box-shadow: var(--shadow-card);
+        }
+
+        .grid-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .grid-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Bullet Lists */
+        .bullet-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .bullet-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Highlight Box */
+        .highlight {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            position: fixed;
+            top: 50%;
+            right: 1.5rem;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .progress-dot:hover,
+        .progress-dot.active {
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (min-width: 1024px) {
+            .nav {
+                transform: translateX(0);
+            }
+
+            .nav-toggle {
+                display: none;
+            }
+
+            .main {
+                margin-left: 280px;
+            }
+
+            .hero {
+                margin-left: 280px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .workflow-steps {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .workflow-arrow {
+                transform: rotate(90deg);
+                margin: 0.25rem 0;
+            }
+
+            .progress-tracker {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Icon styles */
+        .icon {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Clickable expandable items */
+        .expandable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .expandable::after {
+            content: '＋';
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            opacity: 0.4;
+            transition: all 0.3s ease;
+        }
+
+        .expandable:hover::after {
+            opacity: 1;
+        }
+
+        .expandable.open::after {
+            content: '−';
+            color: var(--accent-secondary);
+        }
+
+        .detail-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+            opacity: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.04) 0%, rgba(0, 212, 255, 0.04) 100%);
+            border-top: 1px solid transparent;
+            border-radius: 0 0 12px 12px;
+            margin-top: 0;
+        }
+
+        .expandable.open + .detail-panel,
+        .expandable.open .detail-panel {
+            max-height: 2000px;
+            opacity: 1;
+            padding: 1.25rem;
+            border-top-color: var(--border-color);
+            margin-top: 0.75rem;
+        }
+
+        .detail-panel .detail-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .detail-panel .detail-label::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+        }
+
+        .detail-panel p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-panel .detail-cmd {
+            background: #0d0d14;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--accent-primary);
+            margin: 0.5rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .detail-panel .detail-cmd .cmd-comment {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .detail-panel .detail-example {
+            background: rgba(168, 85, 247, 0.08);
+            border-left: 3px solid var(--accent-purple);
+            padding: 0.75rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.5rem 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-panel .detail-example strong {
+            color: var(--accent-purple);
+        }
+
+        .detail-panel ul {
+            list-style: none;
+            margin: 0.5rem 0;
+        }
+
+        .detail-panel ul li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.35rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-panel ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-size: 0.75rem;
+        }
+
+        /* Make grid-card detail panels work inside the grid */
+        .grid-card .detail-panel {
+            grid-column: 1 / -1;
+        }
+
+        .grid-card.expandable {
+            overflow: hidden;
+        }
+
+        /* Step items that are expandable */
+        .step.expandable::after {
+            top: 0;
+            right: 0;
+        }
+
+        /* Workflow steps that are expandable */
+        .workflow-step.expandable {
+            position: relative;
+        }
+
+        .workflow-step.expandable::after {
+            position: static;
+            display: inline;
+            margin-left: 0.3rem;
+            font-size: 0.7rem;
+        }
+
+        /* Table row expandable */
+        tr.expandable {
+            cursor: pointer;
+        }
+
+        tr.expandable::after {
+            display: none;
+        }
+
+        tr.expandable td:last-child {
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        tr.expandable td:last-child::after {
+            content: '＋';
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            opacity: 0.4;
+            transition: opacity 0.3s ease;
+        }
+
+        tr.expandable:hover td:last-child::after {
+            opacity: 1;
+        }
+
+        tr.expandable.open td:last-child::after {
+            content: '−';
+            color: var(--accent-secondary);
+        }
+
+        .detail-row {
+            display: none;
+        }
+
+        .detail-row.open {
+            display: table-row;
+        }
+
+        .detail-row td {
+            background: rgba(0, 255, 136, 0.03);
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail-row .detail-cmd {
+            background: #0d0d14;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--accent-primary);
+            margin: 0.5rem 0;
+        }
+
+        .detail-row p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <!-- Navigation Toggle -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-header">
+            <div class="nav-logo">OpenClaw</div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Foundation</div>
+            <a href="#chapter-1" class="nav-link"><span class="nav-link-number">01</span> Core Setup</a>
+            <a href="#chapter-2" class="nav-link"><span class="nav-link-number">02</span> Interfaces</a>
+            <a href="#chapter-3" class="nav-link"><span class="nav-link-number">03</span> Models</a>
+            <a href="#chapter-4" class="nav-link"><span class="nav-link-number">04</span> Data Layer</a>
+            <a href="#chapter-5" class="nav-link"><span class="nav-link-number">05</span> External Services</a>
+            <a href="#chapter-6" class="nav-link"><span class="nav-link-number">06</span> Automations</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Workflows</div>
+            <a href="#chapter-7" class="nav-link"><span class="nav-link-number">07</span> Personal CRM</a>
+            <a href="#chapter-8" class="nav-link"><span class="nav-link-number">08</span> Meeting Prep</a>
+            <a href="#chapter-9" class="nav-link"><span class="nav-link-number">09</span> Knowledge Base</a>
+            <a href="#chapter-10" class="nav-link"><span class="nav-link-number">10</span> Video Pipeline</a>
+            <a href="#chapter-11" class="nav-link"><span class="nav-link-number">11</span> Twitter/X Search</a>
+            <a href="#chapter-12" class="nav-link"><span class="nav-link-number">12</span> YouTube Analytics</a>
+            <a href="#chapter-13" class="nav-link"><span class="nav-link-number">13</span> AI Council</a>
+            <a href="#chapter-14" class="nav-link"><span class="nav-link-number">14</span> HubSpot</a>
+            <a href="#chapter-15" class="nav-link"><span class="nav-link-number">15</span> Humanizer</a>
+            <a href="#chapter-16" class="nav-link"><span class="nav-link-number">16</span> Image & Video Gen</a>
+            <a href="#chapter-17" class="nav-link"><span class="nav-link-number">17</span> To-Do Manager</a>
+            <a href="#chapter-18" class="nav-link"><span class="nav-link-number">18</span> Usage Tracker</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Operations</div>
+            <a href="#chapter-19" class="nav-link"><span class="nav-link-number">19</span> Backups</a>
+            <a href="#chapter-20" class="nav-link"><span class="nav-link-number">20</span> Memory</a>
+            <a href="#chapter-21" class="nav-link"><span class="nav-link-number">21</span> Development</a>
+            <a href="#chapter-22" class="nav-link"><span class="nav-link-number">22</span> Markdown Updates</a>
+            <a href="#chapter-23" class="nav-link"><span class="nav-link-number">23</span> System Map</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge">Complete Implementation Guide</div>
+        <h1>OpenClaw Mastery</h1>
+        <p class="hero-subtitle">
+            A comprehensive step-by-step guide to building an autonomous AI system that manages your CRM, generates content, tracks analytics, and runs 24/7.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">23</div>
+                <div class="stat-label">Chapters</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">16</div>
+                <div class="stat-label">Workflows</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">10+</div>
+                <div class="stat-label">Integrations</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Chapter 1: Core Setup -->
+        <article class="chapter" id="chapter-1">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 01</div>
+                <h2 class="chapter-title">Core Setup: The "Always-On OpenClaw Mac"</h2>
+                <p class="chapter-intro">Set up a dedicated machine that runs 24/7 as your OpenClaw server. This becomes the single source of truth for all automations, databases, and execution.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Prepare the Machine</h3>
+                <ol class="steps">
+                    <li class="step expandable">Get a dedicated Mac (a MacBook Air works perfectly for this purpose)
+                        <div class="detail-panel">
+                            <div class="detail-label">Why a Mac?</div>
+                            <p>OpenClaw's macOS app provides a menu bar daemon, Voice Wake/PTT support, and native WebChat. A Mac Mini or MacBook Air M1+ is ideal—low power, fanless, and always-on capable.</p>
+                            <div class="detail-label">System Requirements</div>
+                            <p>Node.js 22+ is required. macOS, Linux, and Windows (WSL2) are all supported, but macOS gets the richest feature set.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Wipe it clean and perform a fresh macOS install
+                        <div class="detail-panel">
+                            <div class="detail-label">How To</div>
+                            <p>Restart your Mac and hold <strong>Command + R</strong> to enter Recovery Mode. Select "Reinstall macOS" from the utilities menu. This gives you a clean slate with no conflicting software.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Install OpenClaw on this Mac
+                        <div class="detail-panel">
+                            <div class="detail-label">Recommended Install (one-liner)</div>
+                            <div class="detail-cmd">curl -fsSL https://openclaw.ai/install.sh | bash</div>
+                            <div class="detail-label">Alternative: via npm</div>
+                            <div class="detail-cmd">npm install -g openclaw@latest<br>openclaw onboard --install-daemon</div>
+                            <div class="detail-label">Alternative: via pnpm</div>
+                            <div class="detail-cmd">pnpm add -g openclaw@latest<br>pnpm approve-builds -g<br>openclaw onboard --install-daemon</div>
+                            <div class="detail-label">Verify Installation</div>
+                            <div class="detail-cmd">openclaw doctor <span class="cmd-comment"># health check</span><br>openclaw status <span class="cmd-comment"># gateway status</span></div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Configure <strong>clamshell mode</strong> so it continues running when closed
+                        <div class="detail-panel">
+                            <div class="detail-label">How To</div>
+                            <p>On macOS, clamshell mode is automatic when an external display, keyboard, and mouse are connected and the lid is closed. For a headless server without a monitor:</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># Prevent sleep when lid is closed (requires admin)</span><br>sudo pmset -a disablesleep 1<br><br><span class="cmd-comment"># Prevent display/system sleep</span><br>sudo pmset -a sleep 0<br>sudo pmset -a displaysleep 0</div>
+                            <p>Also go to <strong>System Settings → Energy Saver</strong> and enable "Prevent automatic sleeping when the display is off".</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Place it on your desk with the following conditions:
+                        <ul class="bullet-list">
+                            <li>Plugged in to power at all times</li>
+                            <li>Connected to stable internet</li>
+                            <li>Running 24/7 without interruption</li>
+                        </ul>
+                        <div class="detail-panel">
+                            <div class="detail-label">Pro Tips</div>
+                            <p>Use a UPS (uninterruptible power supply) if possible. Connect via Ethernet for stability over Wi-Fi. Set your router to assign a static IP to this Mac so Tailscale/SSH connections are consistent.</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># Verify the gateway daemon starts on boot</span><br>openclaw gateway install <span class="cmd-comment"># registers as system service</span><br>openclaw gateway status <span class="cmd-comment"># confirm it's running</span></div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Make It Remotely Controllable</h3>
+                <ol class="steps">
+                    <li class="step expandable">Install <strong>TeamViewer</strong> for GUI remote access when you need to click things
+                        <div class="detail-panel">
+                            <div class="detail-label">Why TeamViewer?</div>
+                            <p>Sometimes you need to interact with macOS GUI elements (System Settings, browser windows, etc.). TeamViewer gives you full graphical remote control from any device, including your phone.</p>
+                            <p>Download from <strong>teamviewer.com</strong>, install, and set up Unattended Access so it auto-starts and you can connect without anyone at the machine.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Confirm you can remote in from anywhere when issues arise
+                        <div class="detail-panel">
+                            <div class="detail-label">Test It Now</div>
+                            <p>From your phone or another computer, connect to the Mac via TeamViewer. Navigate around, open Terminal, and confirm everything works. Do this before you rely on it in a crisis.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Install <strong>Tailscale</strong> for secure network access
+                        <div class="detail-panel">
+                            <div class="detail-label">What is Tailscale?</div>
+                            <p>Tailscale creates a private mesh VPN (WireGuard-based) between your devices. No port forwarding needed. Your Mac gets a stable IP on your tailnet (e.g., 100.x.y.z).</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># Install Tailscale on macOS</span><br>brew install --cask tailscale<br><br><span class="cmd-comment"># Or download from tailscale.com</span><br><span class="cmd-comment"># Then authenticate:</span><br>tailscale up</div>
+                            <div class="detail-label">OpenClaw + Tailscale</div>
+                            <p>OpenClaw has native Tailscale integration. You can expose the gateway via Tailscale Serve (tailnet-only) or Funnel (public with password):</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># In openclaw.json gateway config:</span><br>"tailscale": { "mode": "serve" } <span class="cmd-comment"># or "funnel"</span></div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Enable SSH on the Mac in System Preferences → Sharing → Remote Login
+                        <div class="detail-panel">
+                            <div class="detail-label">How To</div>
+                            <p>Go to <strong>System Settings → General → Sharing → Remote Login</strong> and toggle it on. Allow access for your user account. This lets you SSH into the Mac from any machine on your tailnet.</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># From another machine on your tailnet:</span><br>ssh username@100.x.y.z<br><br><span class="cmd-comment"># Or use the Tailscale hostname:</span><br>ssh username@macbook-air.tail12345.ts.net</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Verify you can SSH into it through Tailscale from any other computer
+                        <div class="detail-panel">
+                            <div class="detail-label">Verification Steps</div>
+                            <div class="detail-cmd"><span class="cmd-comment"># Check Tailscale status on both machines</span><br>tailscale status<br><br><span class="cmd-comment"># SSH in and verify OpenClaw is running</span><br>ssh user@your-mac.tail12345.ts.net<br>openclaw status<br>openclaw health</div>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="info-card tip">
+                    <div class="info-card-title">💡 Pro Tip</div>
+                    <p>This setup lets you code with Cursor on any machine while the actual OpenClaw instance runs on your dedicated server. You SSH in to develop, but execution happens locally on the always-on Mac.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">The "Desk Server" Mental Model</h3>
+                <p>Treat this Mac as your single source of truth for:</p>
+                <div class="grid-2">
+                    <div class="grid-card expandable">
+                        <h4>🖥️ OpenClaw Runtime</h4>
+                        <p>All execution happens here. No cloud dependencies for core operations.</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Architecture</div>
+                            <p>OpenClaw runs a local WebSocket gateway on <code>ws://127.0.0.1:18789</code>. All channels (Telegram, Slack, Discord) connect through this single control plane. Everything is local-first.</p>
+                            <div class="detail-cmd">openclaw gateway start <span class="cmd-comment"># start the gateway</span><br>openclaw gateway status <span class="cmd-comment"># check health</span><br>openclaw logs --follow <span class="cmd-comment"># tail live logs</span></div>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>💾 Local Databases</h4>
+                        <p>CRM, knowledge base, analytics—all stored locally with vector columns.</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Data Storage</div>
+                            <p>OpenClaw stores data in <code>~/.openclaw/memory/</code> for conversation history. For custom databases (CRM, knowledge base), use SQLite with vector extensions or Postgres with pgvector running locally on the Mac.</p>
+                            <div class="detail-cmd">openclaw memory status <span class="cmd-comment"># check memory store</span><br>openclaw memory search "keyword" <span class="cmd-comment"># search memories</span></div>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>⏰ Automation Schedules</h4>
+                        <p>Cron jobs run here. Hourly syncs, daily ingestion, weekly synthesis.</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">OpenClaw Cron System</div>
+                            <p>OpenClaw has a built-in cron system—no need for system crontab. Jobs are defined via the CLI and can trigger any skill or agent action.</p>
+                            <div class="detail-cmd">openclaw cron list <span class="cmd-comment"># see all scheduled jobs</span><br>openclaw cron add --name "daily-email" --schedule "0 7 * * *" --message "Ingest today's emails"<br>openclaw cron enable --name "daily-email"<br>openclaw cron run --name "daily-email" <span class="cmd-comment"># test run now</span></div>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>🔄 Remote Development</h4>
+                        <p>Edit via SSH from anywhere. Changes execute on your desk server.</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Cursor + SSH Workflow</div>
+                            <p>Install Cursor (or VS Code) on your laptop. Use its SSH remote development feature to connect to the desk Mac through Tailscale. You edit code on your laptop; it runs on the server.</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># In Cursor/VS Code, open Remote-SSH and connect to:</span><br>ssh user@your-mac.tail12345.ts.net<br><br><span class="cmd-comment"># OpenClaw workspace lives at:</span><br>~/.openclaw/</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 2: Interfaces -->
+        <article class="chapter" id="chapter-2">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 02</div>
+                <h2 class="chapter-title">Interfaces: How You Talk to OpenClaw</h2>
+                <p class="chapter-intro">Configure the four surfaces through which you'll interact with your OpenClaw instance: Telegram (primary), Slack (team), CLI, and Scripts.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Telegram as Primary UI</h3>
+                <ol class="steps">
+                    <li class="step expandable">Create a Telegram bot and connect it to OpenClaw's Telegram interface
+                        <div class="detail-panel">
+                            <div class="detail-label">Step-by-step</div>
+                            <p>1. Open Telegram and message <strong>@BotFather</strong>. Send <code>/newbot</code>, choose a name and username.</p>
+                            <p>2. BotFather gives you a token like <code>123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</code>.</p>
+                            <p>3. Add the token to your OpenClaw environment:</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># Add Telegram bot token</span><br>openclaw channels add --channel telegram --token $TELEGRAM_BOT_TOKEN<br><br><span class="cmd-comment"># Or add to ~/.openclaw/.env</span><br>TELEGRAM_BOT_TOKEN=123456:ABC-DEF...</div>
+                            <p>4. Verify the connection:</p>
+                            <div class="detail-cmd">openclaw channels list <span class="cmd-comment"># should show telegram as connected</span></div>
+                        </div>
+                    </li>
+                    <li class="step">Create <strong>multiple narrow-purpose topics/chats</strong>:
+                        <div class="grid-2" style="margin-top: 1rem;">
+                            <div class="grid-card expandable">
+                                <h4>📚 Knowledge Base</h4>
+                                <p>Drop articles, URLs, files for semantic search</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>Send any URL or file to this topic. OpenClaw extracts the content, chunks it, generates embeddings, and stores it in your vector DB. Later, ask "find articles about X" and it retrieves with citations.</p>
+                                    <div class="detail-example"><strong>Example:</strong> Drop a link like <code>https://example.com/ai-trends-2026</code> and OpenClaw responds: "Saved! 12 chunks indexed. Tags: AI, trends, 2026."</div>
+                                </div>
+                            </div>
+                            <div class="grid-card expandable">
+                                <h4>🍽️ Food Journal</h4>
+                                <p>Track meals and nutrition</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>Send a photo of your meal or type what you ate. OpenClaw logs it with estimated macros. Ask "what did I eat this week?" for a summary.</p>
+                                    <div class="detail-example"><strong>Example:</strong> "Grilled chicken salad with avocado for lunch" → OpenClaw logs: ~450 cal, 35g protein, 20g fat, 15g carbs</div>
+                                </div>
+                            </div>
+                            <div class="grid-card expandable">
+                                <h4>⏰ Cron Updates</h4>
+                                <p>Automated job status notifications</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>All scheduled jobs post their start/success/failure status here. You get a live feed of what your system is doing without checking logs.</p>
+                                    <div class="detail-example"><strong>Example message:</strong> "✅ daily-email-sync completed at 7:02 AM — 34 new emails processed, 3 contacts updated, 0 errors"</div>
+                                </div>
+                            </div>
+                            <div class="grid-card expandable">
+                                <h4>🎬 Video Research</h4>
+                                <p>Ideas, hooks, outlines for content</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>Drop an article or topic here and say "let's make a video about this." OpenClaw researches X/Twitter, the web, and your knowledge base, then generates pitches, hooks, and outlines.</p>
+                                    <div class="detail-example"><strong>Example:</strong> "Make a video about OpenClaw vs other AI assistants" → generates 3 pitch variants, 5 hooks, full outline with sources</div>
+                                </div>
+                            </div>
+                            <div class="grid-card expandable">
+                                <h4>📈 Self-Improvement</h4>
+                                <p>Goals, habits, reflection</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>Track habits, set goals, and reflect. OpenClaw remembers your goals and checks in. Send daily reflections and get weekly summaries of your progress.</p>
+                                    <div class="detail-example"><strong>Example:</strong> "Worked out today, 30 min run + weights" → OpenClaw tracks your streak and reminds you of your goal</div>
+                                </div>
+                            </div>
+                            <div class="grid-card expandable">
+                                <h4>💼 Business Analysis</h4>
+                                <p>Daily briefings and insights</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>The AI Council (Chapter 13) posts its nightly business analysis here. You wake up to a ranked list of insights, recommendations, and action items based on all your business signals.</p>
+                                </div>
+                            </div>
+                            <div class="grid-card expandable">
+                                <h4>🤝 Meeting Prep</h4>
+                                <p>Daily calendar brief with context</p>
+                                <div class="detail-panel">
+                                    <div class="detail-label">How It Works</div>
+                                    <p>Every morning, OpenClaw reads your calendar, cross-references attendees with your CRM, and sends you a briefing for each meeting: who they are, last conversation, likely objectives, and suggested talking points.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Configure each topic to map to a <strong>separate session/context</strong>
+                        <div class="detail-panel">
+                            <div class="detail-label">How To Configure</div>
+                            <p>In OpenClaw, each Telegram topic/thread gets its own isolated session. Configure channel routing in your config:</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># In ~/.openclaw/openclaw.json, under channels:</span><br>"telegram": {<br>  "groupPolicy": "open",<br>  "threadIsolation": true <span class="cmd-comment">// each topic = separate context</span><br>}</div>
+                        </div>
+                    </li>
+                </ol>
+
+                <h4 class="subsection-title">Prevent Daily Session Reset</h4>
+                <p>By default, OpenClaw starts a new session every day at 4:00 AM, forgetting prior context. To fix this:</p>
+                <ol class="steps">
+                    <li class="step expandable">Find the session expiration/retention setting for the Telegram interface
+                        <div class="detail-panel">
+                            <div class="detail-label">Where to Find It</div>
+                            <p>Session settings are in your agent config. The key settings are <code>contextPruning.mode</code> and <code>compaction.mode</code> in <code>~/.openclaw/openclaw.json</code>:</p>
+                            <div class="detail-cmd">openclaw config get agent.contextPruning<br>openclaw config get agent.compaction</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Set session expiration to <strong>1 year</strong> instead of daily reset
+                        <div class="detail-panel">
+                            <div class="detail-label">Terminal Command</div>
+                            <div class="detail-cmd">openclaw config set agent.contextPruning.mode "cache-ttl"<br>openclaw config set agent.cacheRetention "long"<br><br><span class="cmd-comment"># Or edit ~/.openclaw/openclaw.json directly:</span><br>"agent": {<br>  "contextPruning": { "mode": "cache-ttl" },<br>  "cacheRetention": "long",<br>  "compaction": { "mode": "safeguard" }<br>}</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Verify by sending messages over several days and confirming context is retained
+                        <div class="detail-panel">
+                            <div class="detail-label">How to Test</div>
+                            <p>Send a message like "Remember the code word is PINEAPPLE." Wait 24+ hours. Then ask "What's the code word?" If it responds "PINEAPPLE," your session persistence is working.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="info-card warning">
+                    <div class="info-card-title">⚠️ Why This Matters</div>
+                    <p>With narrow topics, you don't want context to reset. Each topic is its own focused conversation that should persist indefinitely.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Slack as Limited Team Surface</h3>
+                <ol class="steps">
+                    <li class="step expandable">Connect Slack to OpenClaw
+                        <div class="detail-panel">
+                            <div class="detail-label">Terminal Commands</div>
+                            <div class="detail-cmd">openclaw channels add --channel slack --token $SLACK_BOT_TOKEN<br><br><span class="cmd-comment"># Or add to ~/.openclaw/.env:</span><br>SLACK_BOT_TOKEN=xoxb-your-token-here</div>
+                            <p>OpenClaw uses Slack's Bolt framework. Create a Slack App at <strong>api.slack.com/apps</strong>, enable Socket Mode, and add the Bot Token.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Restrict OpenClaw invocation to <strong>only 2 specific channels</strong>
+                        <div class="detail-panel">
+                            <div class="detail-label">Channel Policy Config</div>
+                            <div class="detail-cmd"><span class="cmd-comment"># In openclaw.json, configure Slack channel policy:</span><br>"slack": {<br>  "groupPolicy": "mention", <span class="cmd-comment">// only respond when @mentioned</span><br>  "allowedChannels": ["C01ABCDEF", "C02GHIJKL"]<br>}</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Restrict to <strong>only your user ID</strong>
+                        <div class="detail-panel">
+                            <div class="detail-label">DM Policy Config</div>
+                            <div class="detail-cmd"><span class="cmd-comment"># Set DM policy to allowlist mode:</span><br>"slack": {<br>  "dmPolicy": "allowlist",<br>  "allowedUsers": ["U01YOURID"]<br>}</div>
+                            <p>Find your Slack User ID by clicking your profile → "..." → "Copy member ID".</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Add an authorization gate: if message author ≠ you → ignore completely
+                        <div class="detail-panel">
+                            <div class="detail-label">How It Works</div>
+                            <p>With the <code>dmPolicy: "allowlist"</code> and <code>allowedUsers</code> configuration above, OpenClaw will silently ignore messages from anyone not on the list. No error message, no response—just silence.</p>
+                            <div class="detail-cmd">openclaw approvals set --channel slack --mode allowlist<br>openclaw approvals allowlist add --channel slack --user U01YOURID</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Test the setup:
+                        <ul class="bullet-list">
+                            <li>You tag OpenClaw → it responds</li>
+                            <li>Teammate tags OpenClaw → it ignores</li>
+                        </ul>
+                        <div class="detail-panel">
+                            <div class="detail-label">Testing</div>
+                            <p>In one of your allowed channels, @mention your OpenClaw bot with "hello". It should respond. Then have a teammate try—it should stay silent. Check logs to confirm:</p>
+                            <div class="detail-cmd">openclaw channels logs --channel slack <span class="cmd-comment"># see what's being received/ignored</span></div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">CLI / SSH Interface</h3>
+                <ol class="steps">
+                    <li class="step expandable">Ensure OpenClaw can be invoked from terminal commands on the Mac
+                        <div class="detail-panel">
+                            <div class="detail-label">Key CLI Commands</div>
+                            <div class="detail-cmd">openclaw agent --message "What meetings do I have today?"<br>openclaw tui <span class="cmd-comment"># launch terminal UI for interactive chat</span><br>openclaw dashboard <span class="cmd-comment"># open browser-based dashboard</span><br>openclaw status --usage <span class="cmd-comment"># see token/cost usage</span></div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Use SSH to run scripts manually, debug, and kick off workflows
+                        <div class="detail-panel">
+                            <div class="detail-label">Example SSH Workflow</div>
+                            <div class="detail-cmd"><span class="cmd-comment"># SSH into your desk Mac from anywhere</span><br>ssh user@mac.tail12345.ts.net<br><br><span class="cmd-comment"># Manually trigger a cron job</span><br>openclaw cron run --name "daily-email"<br><br><span class="cmd-comment"># Send a one-off agent message</span><br>openclaw agent --message "Summarize my last 5 emails"<br><br><span class="cmd-comment"># Check logs for errors</span><br>openclaw logs --follow --filter error</div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Scripts as Headless Workers</h3>
+                <div class="info-card tip expandable">
+                    <div class="info-card-title">💡 Modularity Principle</div>
+                    <p>Every major workflow should be runnable as both a manual command (CLI) and a scheduled job (cron). Keep scripts modular so they can be chained together.</p>
+                    <div class="detail-panel">
+                        <div class="detail-label">Example: Modular Script Pattern</div>
+                        <div class="detail-cmd"><span class="cmd-comment"># Run manually:</span><br>openclaw agent --message "Run the CRM sync workflow"<br><br><span class="cmd-comment"># Schedule as cron:</span><br>openclaw cron add --name "crm-sync" --schedule "0 8 * * *" --message "Run the CRM sync workflow"<br><br><span class="cmd-comment"># Chain workflows with system events:</span><br>openclaw system event --text "CRM sync complete. Now run meeting prep."</div>
+                        <p>The key insight: every workflow is just a message to the agent. Whether triggered by cron, CLI, or another workflow, the execution is identical.</p>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 3: Models -->
+        <article class="chapter" id="chapter-3">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 03</div>
+                <h2 class="chapter-title">Models: Multi-Model Strategy + Cost/Latency Logic</h2>
+                <p class="chapter-intro">Configure multiple AI providers and create intelligent routing to balance quality, speed, and cost.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Provider Setup</h3>
+                <p>Connect these providers:</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Provider</th>
+                                <th>Models</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="expandable">
+                                <td><span class="tag purple">Anthropic</span></td>
+                                <td>Opus, Sonnet, Haiku</td>
+                                <td>Heavy reasoning, council moderation, complex synthesis</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="3">
+                                <div class="detail-cmd">openclaw models auth add --provider anthropic<br><span class="cmd-comment"># Add to ~/.openclaw/.env:</span><br>ANTHROPIC_API_KEY=sk-ant-...</div>
+                                <p>Use <strong>Opus</strong> for council moderation and complex synthesis. <strong>Sonnet</strong> for general chat. <strong>Haiku</strong> for cheap classification tasks. Set the default model:</p>
+                                <div class="detail-cmd">openclaw config set agent.model "anthropic/claude-sonnet-4-5-20250929"</div>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag blue">Google</span></td>
+                                <td>Gemini Flash</td>
+                                <td>Fast classification, cheap bulk tasks</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="3">
+                                <div class="detail-cmd">openclaw models auth add --provider google<br><span class="cmd-comment"># Add to ~/.openclaw/.env:</span><br>GOOGLE_API_KEY=AIza...</div>
+                                <p>Gemini Flash is extremely fast and cheap—ideal for classifying emails (newsletter vs. personal), labeling contacts, and bulk tagging tasks. ~10x cheaper than Sonnet for simple tasks.</p>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag">xAI</span></td>
+                                <td>Grok, XARCH tool</td>
+                                <td>Twitter/X search fallback</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="3">
+                                <p>Grok has native X/Twitter search capabilities via the XARCH tool. Use it as a final fallback when other Twitter APIs fail or are too expensive. Grok can search and summarize tweets, threads, and profiles.</p>
+                                <div class="detail-cmd">openclaw models auth add --provider xai</div>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag orange">OpenAI</span></td>
+                                <td>GPT-4, etc.</td>
+                                <td>General tasks</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="3">
+                                <div class="detail-cmd">openclaw models auth add --provider openai<br><span class="cmd-comment"># Add to ~/.openclaw/.env:</span><br>OPENAI_API_KEY=sk-...</div>
+                                <p>Useful as a fallback provider. OpenClaw supports configuring fallback chains so if one provider is down, it automatically tries the next:</p>
+                                <div class="detail-cmd">openclaw models fallbacks add --primary "anthropic/claude-sonnet-4-5-20250929" --fallback "openai/gpt-4o"</div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Define Model Routing</h3>
+                <ol class="steps">
+                    <li class="step expandable">Create a routing table mapping task types to preferred models:
+                        <ul class="bullet-list">
+                            <li><strong>Fast classification</strong> (roles, labels) → Gemini Flash</li>
+                            <li><strong>Heavy reasoning / synthesis</strong> (council moderation) → Anthropic Opus</li>
+                            <li><strong>Cheap small tasks</strong> → Haiku or Sonnet</li>
+                        </ul>
+                        <div class="detail-panel">
+                            <div class="detail-label">Model Aliases</div>
+                            <p>Use OpenClaw's model alias system to create semantic names you can reference in skills:</p>
+                            <div class="detail-cmd">openclaw models aliases add --alias "fast" --model "google/gemini-2.0-flash"<br>openclaw models aliases add --alias "smart" --model "anthropic/claude-opus-4-6"<br>openclaw models aliases add --alias "cheap" --model "anthropic/claude-haiku-4-5-20251001"<br>openclaw models aliases add --alias "default" --model "anthropic/claude-sonnet-4-5-20250929"<br><br><span class="cmd-comment"># List all aliases:</span><br>openclaw models aliases list</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Implement fallback logic: if primary model fails → fall back to secondary
+                        <div class="detail-panel">
+                            <div class="detail-label">Fallback Chain Config</div>
+                            <div class="detail-cmd">openclaw models fallbacks add --primary "anthropic/claude-opus-4-6" --fallback "openai/gpt-4o"<br>openclaw models fallbacks add --primary "google/gemini-2.0-flash" --fallback "anthropic/claude-haiku-4-5-20251001"<br><br><span class="cmd-comment"># View fallback chains:</span><br>openclaw models fallbacks list</div>
+                            <p>OpenClaw uses exponential backoff between retries. If the primary model fails, it waits briefly then tries the fallback. This happens transparently—you don't need to handle it in your skills.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Humanizer Always-On</h3>
+                <p>Add a global post-processing step:</p>
+                <div class="workflow">
+                    <div class="workflow-title">📝 Output Pipeline</div>
+                    <div class="workflow-steps">
+                        <span class="workflow-step">Any outbound text</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Humanizer skill</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Send to Telegram/Slack</span>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 4: Data Layer -->
+        <article class="chapter" id="chapter-4">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 04</div>
+                <h2 class="chapter-title">Data Layer: The "Hybrid DB" Pattern</h2>
+                <p class="chapter-intro">Store everything in a database with standard columns for SQL queries and a vector embedding column for semantic search.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Storage Pattern</h3>
+                <ol class="steps">
+                    <li class="step">Choose a database you can run locally (SQLite with vector extensions, or Postgres with pgvector)</li>
+                    <li class="step">Create a <strong>standard schema template</strong> to reuse for multiple skills</li>
+                </ol>
+
+                <div class="code-block">
+                    <div class="code-header">Standard Schema Template</div>
+                    <div class="code-content">
+<code><span class="keyword">CREATE TABLE</span> [domain_items] (
+    <span class="function">id</span>           <span class="keyword">TEXT PRIMARY KEY</span>,
+    <span class="function">source</span>       <span class="keyword">TEXT</span>,           <span class="comment">-- gmail/slack/telegram/web/etc.</span>
+    <span class="function">created_at</span>   <span class="keyword">TIMESTAMP</span>,
+    <span class="function">updated_at</span>   <span class="keyword">TIMESTAMP</span>,
+    <span class="function">content</span>      <span class="keyword">TEXT</span>,           <span class="comment">-- raw or normalized text</span>
+    <span class="function">metadata</span>     <span class="keyword">JSON</span>,           <span class="comment">-- flexible structured data</span>
+    <span class="function">embedding</span>    <span class="keyword">VECTOR(1536)</span>   <span class="comment">-- for semantic search</span>
+);</code>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Create One Table Per Domain</h3>
+                <div class="grid-2">
+                    <div class="grid-card expandable">
+                        <h4>👥 CRM</h4>
+                        <p>Contacts + interactions</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">contacts: name, email(s), company, role, confidence_score, last_touch_at, embedding<br>interactions: contact_id, timestamp, channel, subject, body, participants, embedding</div>
+                            <p>Two tables that together form your relationship graph. The CRM is queried by meeting prep, task management, and the business council.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📚 Knowledge Base</h4>
+                        <p>Articles, URLs, documents</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">kb_items: id, source_url, title, author, publish_date, tags, content, chunks(JSON), embedding</div>
+                            <p>Every article/URL/file you save gets chunked, embedded, and made searchable via natural language. Citations link back to originals.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>🎬 Video Pitches</h4>
+                        <p>Ideas, hooks, outlines</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">video_pitches: id, topic, pitch_variants(JSON), hooks(JSON), outline(JSON), sources(JSON), asana_task_id, status, embedding</div>
+                            <p>De-duplicated by title/embedding similarity. Linked to Asana tasks for production tracking.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📊 Business Analysis</h4>
+                        <p>Signals + reports</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">biz_signals: id, source, timestamp, description, confidence, impact_score, embedding<br>biz_reports: id, date, report_text, recommendations(JSON), signal_refs(JSON)</div>
+                            <p>Signals are collected from all sources daily. The AI Council processes the top 200 into ranked reports.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📈 Social Metrics</h4>
+                        <p>Snapshots over time</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">yt_channel_snapshots: date, subscribers, total_views, video_count<br>yt_video_snapshots: date, video_id, title, views, likes, comments, ctr<br>yt_competitor_snapshots: date, channel_id, subscribers, recent_uploads</div>
+                            <p>Daily snapshots allow you to compute growth velocity, rolling averages, and trend analysis over time.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📋 Cron Logs</h4>
+                        <p>Job execution history</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">cron_logs: id, job_name, started_at, finished_at, status, summary, error_details</div>
+                            <p>Every cron job writes start/success/failure to this table. Query it to find flaky jobs, average runtimes, and failure patterns.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>💰 Usage Logs</h4>
+                        <p>API costs and tracking</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Schema</div>
+                            <div class="detail-cmd">usage_logs: id, timestamp, workflow, provider, model, tokens_in, tokens_out, latency_ms, cost_usd, success</div>
+                            <p>Wraps every AI/API call. Enables "how much did I spend this week?" queries and cost alerting.</p>
+                            <div class="detail-cmd">openclaw status --usage <span class="cmd-comment"># quick usage overview</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Standardize the Ingestion Pipeline</h3>
+                <p>Make this a reusable pipeline every workflow can call:</p>
+                <div class="workflow">
+                    <div class="workflow-title">🔄 Universal Ingestion Pipeline</div>
+                    <div class="workflow-steps">
+                        <span class="workflow-step">Detect input type</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Extract text + metadata</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Normalize format</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Chunk long text</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Embed chunks</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Store all</span>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 5: External Services -->
+        <article class="chapter" id="chapter-5">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 05</div>
+                <h2 class="chapter-title">External Services to Connect</h2>
+                <p class="chapter-intro">Set up all the external integrations that power your OpenClaw workflows.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Required Integrations</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="expandable"><td>Telegram</td><td>Primary interface, cron notifications</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <div class="detail-cmd">openclaw channels add --channel telegram --token $TELEGRAM_BOT_TOKEN</div>
+                                <p>Uses the <strong>grammY</strong> framework. Create your bot via @BotFather. Supports topics/threads for multi-context conversations.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>Slack</td><td>Team collaboration, video idea triggers</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <div class="detail-cmd">openclaw channels add --channel slack --token $SLACK_BOT_TOKEN</div>
+                                <p>Uses <strong>Bolt</strong> framework. Create a Slack App at api.slack.com, enable Socket Mode, and grant channels:read, chat:write scopes.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>Google Workspace (via Gogg)</td><td>Gmail ingestion, Calendar sync, Drive backup</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Set up a Google Cloud project with Gmail API, Calendar API, and Drive API enabled. Create OAuth 2.0 credentials and configure the webhook for Gmail push notifications:</p>
+                                <div class="detail-cmd">openclaw webhooks gmail setup<br>openclaw webhooks gmail run <span class="cmd-comment"># start watching for new emails</span></div>
+                            </td></tr>
+                            <tr class="expandable"><td>Asana</td><td>Task/card creation for video pipeline</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Create a Personal Access Token in Asana (My Settings → Apps → Manage Developer Apps). OpenClaw uses this to create tasks with rich descriptions, attach sources, and set due dates.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>Todoist</td><td>Personal to-do management</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Get an API token from Todoist Settings → Integrations → Developer. OpenClaw pushes extracted action items (from meeting transcripts) to your Todoist with labels, due dates, and CRM context.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>HubSpot</td><td>Deal pipeline access</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Create a Private App in HubSpot (Settings → Integrations → Private Apps) with CRM scopes (contacts, deals, pipelines). OpenClaw queries your pipeline for natural-language deal questions.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>YouTube API</td><td>Analytics, competitor tracking</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Enable YouTube Data API v3 and YouTube Analytics API in your Google Cloud project. OpenClaw pulls daily channel metrics, per-video stats, and monitors competitor uploads.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>X/Twitter APIs</td><td>Search, research (tiered)</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Three-tier system: <strong>FXTwitter</strong> (free, single tweet lookup), <strong>twitterapi.io</strong> (~$0.15/1000 tweets, search), <strong>Official X API v2</strong> (~$0.005/tweet, everything). Plus Grok/XARCH as AI-powered fallback. See Chapter 11 for full routing logic.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>Fathom</td><td>Meeting transcripts</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Fathom auto-records and transcribes your video calls. OpenClaw pulls transcripts via API or email export, extracts action items, and stores them in your DB. Feeds into the to-do manager workflow.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>GitHub</td><td>Code backup</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p>Used for hourly code backups. All OpenClaw configs, skills, and markdown files are committed and pushed automatically. Set up a private repo and configure SSH keys for passwordless push.</p>
+                            </td></tr>
+                            <tr class="expandable"><td>Brave Search + Firecrawl</td><td>Web research</td></tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <p><strong>Brave Search API</strong> provides web search results. <strong>Firecrawl</strong> fetches and cleans web pages for full-text extraction. Together they power OpenClaw's web research—used by the video pipeline, knowledge base ingestion, and AI council.</p>
+                                <div class="detail-cmd">openclaw browser start <span class="cmd-comment"># start dedicated Chrome for web browsing</span><br>openclaw browser open "https://example.com" <span class="cmd-comment"># navigate</span><br>openclaw browser screenshot <span class="cmd-comment"># capture what's on screen</span></div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Setup Checklist</h3>
+                <ol class="steps">
+                    <li class="step expandable">Create a single secure location to store API keys, OAuth tokens, and webhook secrets
+                        <div class="detail-panel">
+                            <div class="detail-label">Where to Store Secrets</div>
+                            <p>OpenClaw uses <code>~/.openclaw/.env</code> for all secrets. Reference them in your config with <code>${VARIABLE_NAME}</code> syntax:</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># ~/.openclaw/.env</span><br>ANTHROPIC_API_KEY=sk-ant-...<br>OPENAI_API_KEY=sk-...<br>GOOGLE_API_KEY=AIza...<br>TELEGRAM_BOT_TOKEN=123456:ABC...<br>SLACK_BOT_TOKEN=xoxb-...<br>DISCORD_BOT_TOKEN=MTI...<br>HUBSPOT_API_KEY=pat-...<br>GATEWAY_TOKEN=your-gateway-secret</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">For each service, confirm it can <strong>read data</strong> (ingestion)
+                        <div class="detail-panel">
+                            <div class="detail-label">Quick Test</div>
+                            <div class="detail-cmd">openclaw doctor --deep <span class="cmd-comment"># runs thorough health check on all connectors</span></div>
+                        </div>
+                    </li>
+                    <li class="step expandable">For each service, confirm it can <strong>write data</strong> where needed (tasks, messages, etc.)
+                        <div class="detail-panel">
+                            <div class="detail-label">Write Test</div>
+                            <div class="detail-cmd">openclaw message send --target telegram --message "Test write from OpenClaw"<br>openclaw agent --message "Create a test task in Todoist: 'Hello World task'"</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Validate each connector with a "hello world" test:
+                        <ul class="bullet-list">
+                            <li>Perform a minimal read action (fetch 1 item)</li>
+                            <li>Perform a minimal write action if required</li>
+                            <li>Log success/failure in a "connectors health" report</li>
+                        </ul>
+                        <div class="detail-panel">
+                            <div class="detail-label">Full Health Check</div>
+                            <div class="detail-cmd">openclaw doctor --deep <span class="cmd-comment"># comprehensive connector health</span><br>openclaw channels list <span class="cmd-comment"># see all connected channels</span><br>openclaw plugins doctor <span class="cmd-comment"># check plugin health</span><br>openclaw status --deep --json <span class="cmd-comment"># JSON output for scripting</span></div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 6: Automations -->
+        <article class="chapter" id="chapter-6">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 06</div>
+                <h2 class="chapter-title">Automations: The Scheduling Pattern</h2>
+                <p class="chapter-intro">Run everything with cron and send status messages to a dedicated Telegram topic.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Create Cron Updates Topic</h3>
+                <p>All scheduled jobs should post to Telegram:</p>
+                <ul class="bullet-list">
+                    <li><strong>Start message</strong> – Job initiated</li>
+                    <li><strong>Success message</strong> – Completed with summary</li>
+                    <li><strong>Failure message</strong> – Error details + next steps</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Standard Cron Wrapper</h3>
+                <p>Every job should follow this pattern:</p>
+                <div class="workflow">
+                    <div class="workflow-title">⏰ Job Execution Flow</div>
+                    <div class="workflow-steps">
+                        <span class="workflow-step">Log "started"</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Run steps</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Catch exceptions</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Write to cron_log DB</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Telegram summary</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Recommended Cadence</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Frequency</th>
+                                <th>Tasks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="expandable">
+                                <td><span class="tag">Hourly</span></td>
+                                <td>Sync code repo, check for changes, push to GitHub</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <div class="detail-cmd">openclaw cron add --name "code-backup" --schedule "0 * * * *" --message "Check git status, commit any changes, push to GitHub"</div>
+                                <p>Runs every hour on the hour. Commits any modified configs, skills, or markdown files and pushes to your private GitHub repo.</p>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag blue">Daily</span></td>
+                                <td>Ingest emails + calendar, collect YouTube analytics, platform health checks, nightly business briefing</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <div class="detail-cmd"><span class="cmd-comment"># Morning jobs (7 AM):</span><br>openclaw cron add --name "daily-email" --schedule "0 7 * * *" --message "Ingest new emails and calendar events into CRM"<br>openclaw cron add --name "meeting-prep" --schedule "30 7 * * *" --message "Generate meeting prep for today's calendar"<br><br><span class="cmd-comment"># Evening jobs (10 PM):</span><br>openclaw cron add --name "yt-analytics" --schedule "0 22 * * *" --message "Collect YouTube analytics snapshots"<br>openclaw cron add --name "health-check" --schedule "0 22 * * *" --message "Run platform health checks"<br>openclaw cron add --name "biz-council" --schedule "0 23 * * *" --message "Run business data review AI council"</div>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag purple">Weekly</span></td>
+                                <td>Synthesize daily notes into long-term memory, housekeeping</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="2">
+                                <div class="detail-cmd">openclaw cron add --name "weekly-synthesis" --schedule "0 9 * * 0" --message "Read all daily notes from this week, extract patterns and preferences, update long-term memory"<br><br>openclaw cron add --name "weekly-cleanup" --schedule "0 10 * * 0" --message "Clean up old cron logs, prune stale data, run DB maintenance"</div>
+                                <p>Runs every Sunday morning. The synthesis job reads all daily notes and distills them into long-term memory entries. The cleanup job prevents database bloat.</p>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 7: Personal CRM -->
+        <article class="chapter" id="chapter-7">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 07</div>
+                <h2 class="chapter-title">Personal CRM</h2>
+                <p class="chapter-intro">Build and maintain a personal CRM by downloading emails and calendar, extracting people, filtering junk, deduplicating, building conversation histories, and enabling natural language queries.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Create CRM Tables</h3>
+                <div class="code-block">
+                    <div class="code-header">contacts</div>
+                    <div class="code-content">
+<code><span class="function">name</span>, <span class="function">email(s)</span>, <span class="function">company</span>, <span class="function">role</span> <span class="comment">(AI-classified)</span>,
+<span class="function">confidence_score</span>, <span class="function">last_touch_at</span>,
+<span class="function">merged_into_contact_id</span> <span class="comment">(for dedupe)</span>, <span class="function">embedding</span></code>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">interactions</div>
+                    <div class="code-content">
+<code><span class="function">contact_id</span>, <span class="function">timestamp</span>, <span class="function">channel</span> <span class="comment">(email/calendar)</span>,
+<span class="function">subject/title</span>, <span class="function">body/notes</span>, <span class="function">participants</span>, <span class="function">embedding</span></code>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Daily Ingestion Trigger</h3>
+                <ol class="steps">
+                    <li class="step">Schedule a <strong>daily cron job</strong></li>
+                    <li class="step">Fetch Gmail (new since last run)</li>
+                    <li class="step">Fetch Calendar events (since last run + upcoming horizon)</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Extract People</h3>
+                <div class="grid-2">
+                    <div class="grid-card expandable">
+                        <h4>📧 From Gmail</h4>
+                        <p>Extract From, To/Cc, Reply-To. Record participants + email metadata.</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">What Gets Extracted</div>
+                            <ul>
+                                <li>Sender name and email from the "From" header</li>
+                                <li>All recipients from To, Cc, and Reply-To fields</li>
+                                <li>Subject line, date, thread ID for conversation grouping</li>
+                                <li>Signature block parsing for job title, company, phone</li>
+                            </ul>
+                            <div class="detail-example"><strong>Example query:</strong> "Who emailed me about the partnership deal?" → CRM lookup + semantic search on email body embeddings → returns contact name, company, and conversation summary</div>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📅 From Calendar</h4>
+                        <p>Extract organizer, attendees, title, description, timestamp.</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">What Gets Extracted</div>
+                            <ul>
+                                <li>Event organizer and all attendees with RSVP status</li>
+                                <li>Event title, description, and location</li>
+                                <li>Recurrence pattern (one-off vs. recurring)</li>
+                                <li>Linked resources (Zoom/Meet links, attached docs)</li>
+                            </ul>
+                            <p>Calendar events create "interaction" records in the CRM, building a timeline of when you met with each contact.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Filter Unwanted Contacts</h3>
+                <p>Remove newsletters, cold outreach, and cold pitches:</p>
+                <ol class="steps">
+                    <li class="step">Hard rules: no-reply@, bulk sender markers, list-unsubscribe headers</li>
+                    <li class="step">AI classification: "newsletter vs personal vs outreach"</li>
+                    <li class="step">Keep only high-quality contacts you actually interact with</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Deduplicate + Merge</h3>
+                <ol class="steps">
+                    <li class="step">Normalize emails (lowercase, trim)</li>
+                    <li class="step">Match by same email → same contact</li>
+                    <li class="step">Match by same name + company + high similarity → candidate merge</li>
+                    <li class="step">Preserve all unique emails and strongest fields</li>
+                    <li class="step">Store merge history for rollback</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">AI Classify Role + Context</h3>
+                <p>Use a fast inexpensive model (Gemini Flash):</p>
+                <ol class="steps">
+                    <li class="step">Build short context pack: email snippets, calendar titles, signature blocks</li>
+                    <li class="step">Ask model to output: role, company, confidence, 1-2 sentence justification</li>
+                    <li class="step">Store structured output in contacts table</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Update Timeline + Last Touch</h3>
+                <ol class="steps">
+                    <li class="step">For each contact, find most recent interaction timestamp</li>
+                    <li class="step">Update <code>last_touch_at</code> field</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Natural Language Queries</h3>
+                <p>Support queries like:</p>
+                <ul class="bullet-list">
+                    <li>"Who is the last person I talked to at [Company] and what did we talk about?"</li>
+                    <li>"Who else do I know at [Company]?"</li>
+                </ul>
+                <div class="info-card tip">
+                    <div class="info-card-title">💡 Implementation</div>
+                    <p>Parse query intent → SQL filter first (company match) → Semantic rerank by embeddings → Answer with sources</p>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 8: Meeting Prep -->
+        <article class="chapter" id="chapter-8">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 08</div>
+                <h2 class="chapter-title">Meeting Prep</h2>
+                <p class="chapter-intro">Every morning, get a brief on each meeting: who they are, last conversation, likely objectives.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Implementation</h3>
+                <ol class="steps">
+                    <li class="step">Run a cron job <strong>early morning</strong></li>
+                    <li class="step">Fetch today's calendar events</li>
+                    <li class="step">Filter out events with no attendees or only internal team</li>
+                    <li class="step">For each remaining meeting, identify external participants</li>
+                    <li class="step">For each participant:
+                        <ul class="bullet-list">
+                            <li>Pull CRM summary</li>
+                            <li>Pull last 1-3 interactions</li>
+                        </ul>
+                    </li>
+                    <li class="step">Pull event context: title, description, prior email thread if linked</li>
+                    <li class="step">Generate prep notes: who they are, last touch summary, likely objective, suggested questions</li>
+                    <li class="step">Send one Telegram message with all meeting preps</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 9: Knowledge Base -->
+        <article class="chapter" id="chapter-9">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 09</div>
+                <h2 class="chapter-title">Knowledge Base</h2>
+                <p class="chapter-intro">A single place to throw anything interesting and retrieve it later via natural language with citations.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Setup</h3>
+                <ol class="steps">
+                    <li class="step">Create a Telegram <strong>"Knowledge Base" topic</strong></li>
+                    <li class="step">Configure it to accept URLs and files (PDFs, docs, text)</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Ingestion Workflow</h3>
+                <div class="workflow">
+                    <div class="workflow-title">📥 Knowledge Ingestion</div>
+                    <div class="workflow-steps">
+                        <span class="workflow-step">Drop URL/file</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Detect source type</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Extract content</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Normalize + chunk</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Embed</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Store</span>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li class="step">If URL: fetch page, extract main content</li>
+                    <li class="step">If file: extract text from file type</li>
+                    <li class="step">Record: title, author, publish date, source domain, AI-generated tags</li>
+                    <li class="step">Clean formatting, split into consistent chunks</li>
+                    <li class="step">Store raw content, chunked content, and metadata</li>
+                    <li class="step">Embed each chunk and insert into vector DB</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Natural Language Retrieval</h3>
+                <ol class="steps">
+                    <li class="step">User asks: "Find me all the articles about [topic]"</li>
+                    <li class="step">Embed the question</li>
+                    <li class="step">Retrieve top candidate chunks by vector similarity</li>
+                    <li class="step">Group chunks back into documents</li>
+                    <li class="step">Generate answer with citations (doc titles + links)</li>
+                </ol>
+
+                <div class="highlight">
+                    <h3>Make It Reusable</h3>
+                    <p>Other workflows (like Video Ideation) should be able to call "search knowledge base for topic X" and receive citations + summaries.</p>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 10: Video Pipeline -->
+        <article class="chapter" id="chapter-10">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 10</div>
+                <h2 class="chapter-title">Video Idea Pipeline</h2>
+                <p class="chapter-intro">From a single trigger, OpenClaw researches, creates pitches, builds hooks and outlines, and creates an Asana task—all in about 30 seconds.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Trigger Setup</h3>
+                <div class="grid-2">
+                    <div class="grid-card expandable">
+                        <h4>📱 Telegram Trigger</h4>
+                        <p>Drop article/link → saved to knowledge base → posts summary to Slack channel</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">How to Trigger</div>
+                            <p>In your "Video Research" Telegram topic, drop a URL. OpenClaw saves it to the knowledge base, generates a summary, and cross-posts to your Slack video ideas channel for team visibility.</p>
+                            <div class="detail-example"><strong>Example:</strong> Drop <code>https://example.com/ai-agents-2026</code> → OpenClaw responds: "Saved and indexed. Summary: Article covers 5 emerging AI agent patterns. Cross-posted to #video-ideas."</div>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>💬 Slack Trigger</h4>
+                        <p>Teammate drops link, you tag OpenClaw: "Let's make a video about this"</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">How to Trigger</div>
+                            <p>In your allowed Slack channel, a teammate drops a link. You reply with <code>@OpenClaw let's make a video about this</code>. OpenClaw kicks off the full pipeline: research → pitch → hooks → outline → Asana task.</p>
+                            <div class="detail-example"><strong>Example:</strong> "@OpenClaw short video about this AI trend" → 30 seconds later: "Created video pitch with 3 variants, 5 hooks, and full outline. Asana task: [link]"</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Full Workflow</h3>
+                <ol class="steps">
+                    <li class="step"><strong>Parse topic/intent</strong> – Extract subject and angle hints ("short video", "deep dive")</li>
+                    <li class="step"><strong>Research phase:</strong>
+                        <ul class="bullet-list">
+                            <li>X/Twitter research – pull key posts/threads</li>
+                            <li>Web research – find supporting sources</li>
+                            <li>Knowledge base query – retrieve relevant saved articles</li>
+                        </ul>
+                    </li>
+                    <li class="step"><strong>De-duplication guard</strong> – Search video_pitches by title/embedding similarity before creating</li>
+                    <li class="step"><strong>Generate pitch + hooks + outline:</strong>
+                        <ul class="bullet-list">
+                            <li>2-5 pitch variants</li>
+                            <li>3-10 hook options</li>
+                            <li>Structured outline with sections</li>
+                            <li>Attached sources (X threads, web links, knowledge base refs)</li>
+                        </ul>
+                    </li>
+                    <li class="step"><strong>Create Asana task</strong> with title, pitch summary, hooks, outline, sources</li>
+                    <li class="step"><strong>Send confirmation</strong> to the invoking channel with task link</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 11: Twitter/X Search -->
+        <article class="chapter" id="chapter-11">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 11</div>
+                <h2 class="chapter-title">Twitter/X Search</h2>
+                <p class="chapter-intro">A cost-optimized daisy chain fallback system for X/Twitter retrieval.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Tiered Architecture</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Service</th>
+                                <th>Cost</th>
+                                <th>Capabilities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="expandable">
+                                <td><span class="tag">Tier 1</span></td>
+                                <td>FXTwitter API</td>
+                                <td>Free</td>
+                                <td>Single tweet lookup only, no search</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="4">
+                                <p>Free and fast. Converts a tweet URL into structured data (text, author, media, metrics). Use for any request that starts with a known tweet URL. No API key needed—it's a public embed API.</p>
+                                <div class="detail-example"><strong>Use case:</strong> Someone drops a tweet link in Slack. OpenClaw fetches the content via FXTwitter to read the tweet text and start research.</div>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag blue">Tier 2</span></td>
+                                <td>twitterapi.io</td>
+                                <td>~$0.15/1000 tweets</td>
+                                <td>Search, profiles, user tweets, thread context</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="4">
+                                <p>Third-party API that provides search, profile lookup, and thread reconstruction at a fraction of the official API cost. The primary workhorse for "find tweets about X" type requests.</p>
+                                <div class="detail-example"><strong>Use case:</strong> "Research what people are saying about OpenClaw on Twitter" → searches twitterapi.io for recent tweets, threads, and top accounts discussing the topic.</div>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag purple">Tier 3</span></td>
+                                <td>Official X API v2</td>
+                                <td>~$0.005/tweet</td>
+                                <td>Everything</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="4">
+                                <p>Full access to everything: search, timelines, spaces, DMs, analytics. Most expensive per-tweet but guaranteed reliability. Used only when Tier 1 and 2 fail or when you need advanced features like Spaces or DMs.</p>
+                            </td></tr>
+                            <tr class="expandable">
+                                <td><span class="tag orange">Fallback</span></td>
+                                <td>xAI / Grok / XARCH</td>
+                                <td>Variable</td>
+                                <td>Search via AI</td>
+                            </tr>
+                            <tr class="detail-row"><td colspan="4">
+                                <p>Grok can natively search and summarize X/Twitter content using the XARCH tool. It doesn't return raw tweet data but gives you AI-synthesized summaries of what's being discussed. Last resort when APIs fail.</p>
+                                <div class="detail-example"><strong>Use case:</strong> All APIs down → ask Grok: "What are the top discussions about AI assistants on Twitter this week?" → returns a synthesized summary with key points and notable accounts.</div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Routing Logic</h3>
+                <ol class="steps">
+                    <li class="step">Identify request type: single tweet lookup, search query, profile lookup, thread context</li>
+                    <li class="step"><strong>Single tweet lookup</strong> → use FXTwitter first</li>
+                    <li class="step"><strong>Search or thread context</strong> → use twitterapi.io first</li>
+                    <li class="step">If Tier 2 fails/insufficient → use official X API v2</li>
+                    <li class="step">If official API fails → use xAI/Grok as final fallback</li>
+                    <li class="step">Log which tier was used for cost tracking</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 12: YouTube Analytics -->
+        <article class="chapter" id="chapter-12">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 12</div>
+                <h2 class="chapter-title">YouTube Analytics Tracker</h2>
+                <p class="chapter-intro">Daily snapshots of your YouTube stats and competitor monitoring, feeding insights into business meta-analysis.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Database Tables</h3>
+                <ul class="bullet-list">
+                    <li><code>yt_channel_snapshots</code> – daily channel metrics</li>
+                    <li><code>yt_video_snapshots</code> – daily per-video metrics</li>
+                    <li><code>yt_competitor_snapshots</code> – competitor tracking</li>
+                    <li><code>yt_derived_metrics</code> – computed insights</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Daily Workflow</h3>
+                <ol class="steps">
+                    <li class="step">Call YouTube API: channel metrics, per-video metrics</li>
+                    <li class="step">Store snapshot rows with timestamps</li>
+                    <li class="step">Compute derived metrics: views/day velocity, CTR proxies, rolling averages, top movers</li>
+                    <li class="step">Monitor competitors: check new uploads, compute cadence, track title/thumbnail patterns</li>
+                    <li class="step">Generate PNG charts summarizing growth and standouts</li>
+                    <li class="step">Feed top insights into the business meta-analysis council</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 13: AI Council -->
+        <article class="chapter" id="chapter-13">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 13</div>
+                <h2 class="chapter-title">Business Data Review "AI Council"</h2>
+                <p class="chapter-intro">Ingest all business signals, compress to top 200, run a multi-agent council that debates, and get a ranked daily report.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Signal Sources</h3>
+                <div class="grid-2">
+                    <div class="grid-card expandable"><h4>📊 YouTube metrics</h4><p>Views, subs, CTR trends</p>
+                        <div class="detail-panel"><p>Daily snapshots from yt_channel_snapshots and yt_video_snapshots. Highlights: subscriber velocity, top-performing videos, CTR changes, competitor moves.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>👥 CRM health</h4><p>Relationship activity</p>
+                        <div class="detail-panel"><p>Stale contacts (no touch in 30+ days), new high-value contacts, interaction frequency trends. Flags relationships that need attention.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>⏰ Cron reliability</h4><p>Job success rates</p>
+                        <div class="detail-panel"><p>From cron_logs: job failure rates, average runtimes, jobs that are degrading. Flags flaky automations before they break completely.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>📈 Social growth</h4><p>Cross-platform metrics</p>
+                        <div class="detail-panel"><p>Aggregated follower/engagement metrics across YouTube, X/Twitter, and other platforms. Week-over-week and month-over-month comparisons.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>💬 Slack messages</h4><p>Team signals</p>
+                        <div class="detail-panel"><p>Key topics, questions, and decisions from team Slack channels. Summarized and filtered to highlight what matters for business strategy.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>📧 Emails</h4><p>Inbound opportunities</p>
+                        <div class="detail-panel"><p>High-priority emails flagged by AI classification: partnership offers, customer inquiries, investor interest, media requests.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>✅ Asana tasks</h4><p>Project velocity</p>
+                        <div class="detail-panel"><p>Tasks completed vs. created, overdue items, blocked tasks. Shows whether your content pipeline is accelerating or slowing down.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>🐦 X activity</h4><p>Trending conversations</p>
+                        <div class="detail-panel"><p>Relevant tweets and threads from your niche, mentions of your brand, competitor activity. Sourced via the tiered Twitter search system (Chapter 11).</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>🎤 Fathom transcripts</h4><p>Meeting insights</p>
+                        <div class="detail-panel"><p>Key decisions, action items, and commitments from recent meetings. Cross-referenced with CRM to track who promised what.</p></div>
+                    </div>
+                    <div class="grid-card expandable"><h4>💼 HubSpot pipeline</h4><p>Deal movement</p>
+                        <div class="detail-panel"><p>Deals that advanced or stalled, revenue forecast changes, deals closing this week/month. Crucial signal for revenue-focused recommendations.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">The Process</h3>
+                <ol class="steps">
+                    <li class="step"><strong>Ingest + normalize signals</strong> into standard format: source, timestamp, description, confidence, embedding</li>
+                    <li class="step"><strong>Select top 200 signals</strong> by confidence + recency + impact</li>
+                    <li class="step"><strong>Phase 1: Draft report</strong> – Prompt strong model: "What are we missing? How can we improve?"</li>
+                    <li class="step"><strong>Phase 2: Council review</strong> – Multiple AI roles review the draft:
+                        <div class="grid-2" style="margin-top: 1rem;">
+                            <div class="grid-card expandable"><h4>📈 Growth Strategist</h4><p>Audience expansion focus</p>
+                                <div class="detail-panel"><p>Analyzes content performance, audience growth signals, and competitive positioning. Recommends topics, formats, and distribution strategies to maximize reach.</p></div>
+                            </div>
+                            <div class="grid-card expandable"><h4>💰 Revenue Guardian</h4><p>Monetization focus</p>
+                                <div class="detail-panel"><p>Evaluates deal pipeline health, revenue trends, cost efficiency, and ROI of current activities. Challenges spending, flags revenue risks, and identifies upsell opportunities.</p></div>
+                            </div>
+                            <div class="grid-card expandable"><h4>🔍 Skeptical Operator</h4><p>Risk and reality check</p>
+                                <div class="detail-panel"><p>Pokes holes in optimistic assessments. Asks "what could go wrong?" Flags overcommitment, technical debt, single points of failure, and unrealistic timelines.</p></div>
+                            </div>
+                            <div class="grid-card expandable"><h4>👥 Team Dynamics Architect</h4><p>People and processes</p>
+                                <div class="detail-panel"><p>Evaluates team workload, communication patterns, and collaboration health. Identifies bottlenecks, suggests delegation, and flags when key relationships need attention.</p></div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step"><strong>Moderator reconciliation</strong> (Opus) – Reconcile disagreements, produce consensus</li>
+                    <li class="step"><strong>Output</strong> – Ranked recommendations with evidence links back to signals</li>
+                    <li class="step"><strong>Schedule at night</strong> – Use expensive models when you aren't actively using them</li>
+                    <li class="step"><strong>Deliver</strong> – Post report to Telegram business analysis topic</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 14: HubSpot -->
+        <article class="chapter" id="chapter-14">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 14</div>
+                <h2 class="chapter-title">HubSpot Querying</h2>
+                <p class="chapter-intro">Allow OpenClaw to reference HubSpot deals and answer natural language questions about your pipeline.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Implementation</h3>
+                <ol class="steps">
+                    <li class="step">Connect HubSpot API with read access to deals/pipeline</li>
+                    <li class="step">Implement intent classification: "what deals are in qualification?", "what deals closing this month?"</li>
+                    <li class="step">Map intent → HubSpot endpoint + filters</li>
+                    <li class="step">Fetch results and summarize: counts, top deals, next actions</li>
+                    <li class="step">Keep it connected so business council can use pipeline data as signals</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 15: Humanizer -->
+        <article class="chapter" id="chapter-15">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 15</div>
+                <h2 class="chapter-title">Humanizer Skill</h2>
+                <p class="chapter-intro">Remove the "AI smell" from all writing—applied everywhere, both proactively and reactively.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Setup</h3>
+                <ol class="steps">
+                    <li class="step expandable">Install the Humanizer skill from skill marketplace (Clawhub)
+                        <div class="detail-panel">
+                            <div class="detail-label">Terminal Command</div>
+                            <div class="detail-cmd">openclaw skills list <span class="cmd-comment"># browse available skills</span><br><br><span class="cmd-comment"># Install from the skills marketplace:</span><br>openclaw plugins install humanizer</div>
+                            <p>The Humanizer skill detects and rewrites AI-sounding patterns: excessive em dashes, generic transitions ("Furthermore...", "In conclusion..."), and overly formal language.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Configure as both:
+                        <ul class="bullet-list">
+                            <li>A callable skill ("humanize this draft")</li>
+                            <li>A default post-processor for all outbound text</li>
+                        </ul>
+                        <div class="detail-panel">
+                            <div class="detail-label">Configuration</div>
+                            <p>Add to your SOUL.md or agent config to make it always-on:</p>
+                            <div class="detail-cmd"><span class="cmd-comment"># In SOUL.md, add a rule:</span><br>## Communication Style<br>- Always run outbound text through the Humanizer before sending<br>- Avoid em dashes, "Furthermore", "In conclusion"<br>- Prefer concrete language over abstractions<br>- Match my casual, direct writing voice</div>
+                            <div class="detail-example"><strong>Before:</strong> "Furthermore, it's worth noting that the implementation leverages cutting-edge technology to deliver a seamless experience."<br><br><strong>After:</strong> "The new setup uses the latest tech and works smoothly."</div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Humanizer Pipeline</h3>
+                <div class="workflow">
+                    <div class="workflow-title">✨ Humanizer Flow</div>
+                    <div class="workflow-steps">
+                        <span class="workflow-step">Draft input</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Detect AI patterns</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Mark problem spans</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Rewrite</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Publish</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Custom Rules</h3>
+                <ul class="bullet-list">
+                    <li>Avoid em dashes</li>
+                    <li>Reduce generic transitions</li>
+                    <li>Prefer concrete language</li>
+                    <li>Match your personal voice</li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- Chapter 16: Image & Video Gen -->
+        <article class="chapter" id="chapter-16">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 16</div>
+                <h2 class="chapter-title">Image & Video Generation</h2>
+                <p class="chapter-intro">Generate images and videos on demand through Telegram, iterating until you're satisfied.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Setup</h3>
+                <ol class="steps">
+                    <li class="step">Create two Telegram topics: <strong>"Images"</strong> and <strong>"Video"</strong></li>
+                    <li class="step">Connect image generation API (e.g., Nano Banana)</li>
+                    <li class="step">Connect video generation API (e.g., VO)</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Workflow</h3>
+                <ol class="steps">
+                    <li class="step">Send prompt OR existing image with edit instructions</li>
+                    <li class="step">OpenClaw interprets the request</li>
+                    <li class="step">Generates draft</li>
+                    <li class="step">Sends to Telegram</li>
+                    <li class="step">You provide feedback ("make it square", "bigger")</li>
+                    <li class="step">Iterates until done</li>
+                </ol>
+
+                <div class="info-card tip">
+                    <div class="info-card-title">💡 Modularity</div>
+                    <p>Configure to send directly to Telegram rather than saving locally. These skills can be used in any other automation throughout OpenClaw. Make them modular and reusable!</p>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 17: To-Do Manager -->
+        <article class="chapter" id="chapter-17">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 17</div>
+                <h2 class="chapter-title">To-Do List Manager</h2>
+                <p class="chapter-intro">Extract action items from meeting transcripts and direct requests, cross-reference with CRM, and push to Todoist.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Entry Points</h3>
+                <div class="grid-2">
+                    <div class="grid-card expandable">
+                        <h4>🎤 Meeting Transcripts</h4>
+                        <p>Fathom transcribes → AI extracts actions for you and attendee</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">How It Works</div>
+                            <p>After each meeting, Fathom generates a transcript. OpenClaw pulls it (via API or email webhook), sends it through Gemini Flash for fast extraction, and produces two lists: your action items and the attendee's action items.</p>
+                            <div class="detail-example"><strong>Example output:</strong><br>
+                            <strong>Your actions:</strong><br>
+                            1. Send partnership proposal to Sarah by Wednesday (high confidence)<br>
+                            2. Review Q4 metrics deck (medium confidence)<br><br>
+                            <strong>Attendee actions:</strong><br>
+                            1. Sarah: Share team headcount plan by Friday<br>
+                            2. Sarah: Introduce you to their CTO</div>
+                        </div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>💬 Direct Requests</h4>
+                        <p>"Add task to follow up with X by Friday"</p>
+                        <div class="detail-panel">
+                            <div class="detail-label">Example Commands</div>
+                            <p>Just message OpenClaw naturally in any channel:</p>
+                            <div class="detail-example"><strong>"Add a task: Follow up with Sarah about the partnership by Friday"</strong><br>→ Creates a Todoist task with due date, tags it with Sarah's CRM ID, and adds context from your last interaction.</div>
+                            <div class="detail-example"><strong>"Remind me to review the Q4 deck tomorrow morning"</strong><br>→ Creates task due tomorrow 9 AM with a link to the deck if found in knowledge base.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Transcript → Actions</h3>
+                <ol class="steps">
+                    <li class="step">Retrieve Fathom transcript (API/export/email)</li>
+                    <li class="step">Store in DB with meeting ID, attendees, timestamp, full text, embedding</li>
+                    <li class="step">Send to fast model (Gemini Flash)</li>
+                    <li class="step">Extract two lists: "My action items" and "Attendee action items"</li>
+                    <li class="step">Each item includes: task text, owner, deadline, confidence</li>
+                    <li class="step">Store as pending tasks</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Approval + Push</h3>
+                <ol class="steps">
+                    <li class="step">OpenClaw sends "proposed task list" message</li>
+                    <li class="step">You approve or edit</li>
+                    <li class="step">Push approved tasks to Todoist with CRM context + meeting links</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 18: Usage Tracker -->
+        <article class="chapter" id="chapter-18">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 18</div>
+                <h2 class="chapter-title">Usage & Spend Tracker</h2>
+                <p class="chapter-intro">Log every AI and API call to a single place for cost monitoring and optimization.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Central Logging</h3>
+                <p>Every external call goes through a wrapper that records:</p>
+                <ul class="bullet-list">
+                    <li>Timestamp</li>
+                    <li>Workflow name</li>
+                    <li>Provider (Anthropic/OpenAI/Gemini/X/etc.)</li>
+                    <li>Endpoint/model</li>
+                    <li>Request/response size (tokens)</li>
+                    <li>Latency</li>
+                    <li>Cost estimate</li>
+                    <li>Success/failure + error</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Query Support</h3>
+                <ul class="bullet-list">
+                    <li>"How much did I spend this week?"</li>
+                    <li>"Which workflows cost the most?"</li>
+                    <li>"Show me the 30-day trend"</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Alerting (Optional)</h3>
+                <div class="info-card warning">
+                    <div class="info-card-title">⚠️ Cost Control</div>
+                    <p>Set thresholds: "if daily spend > $X → send Telegram warning". Expected monthly cost is around $150 for full setup (Claude subscription + API calls).</p>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 19: Backups -->
+        <article class="chapter" id="chapter-19">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 19</div>
+                <h2 class="chapter-title">Backups</h2>
+                <p class="chapter-intro">Never lose your OpenClaw instance. Code goes to GitHub, databases go to Google Drive.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Code Backup (Hourly)</h3>
+                <ol class="steps">
+                    <li class="step expandable">Keep all OpenClaw code + markdown configs in Git
+                        <div class="detail-panel">
+                            <div class="detail-label">Initial Setup</div>
+                            <div class="detail-cmd"><span class="cmd-comment"># Initialize git in your OpenClaw workspace</span><br>cd ~/.openclaw<br>git init<br>git remote add origin git@github.com:you/openclaw-config.git<br><br><span class="cmd-comment"># Create .gitignore</span><br>echo ".env" >> .gitignore<br>echo "memory/*.db" >> .gitignore<br>echo "*.sqlite" >> .gitignore<br><br>git add . && git commit -m "Initial OpenClaw config" && git push -u origin main</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Every hour: <code>git status</code> → if changes → commit → push to GitHub
+                        <div class="detail-panel">
+                            <div class="detail-label">Cron Setup</div>
+                            <div class="detail-cmd">openclaw cron add --name "code-backup" --schedule "0 * * * *" --message "Check ~/.openclaw for git changes. If any files changed, commit with a descriptive message and push to GitHub."</div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Include: skills code, config files, markdown instruction files
+                        <div class="detail-panel">
+                            <div class="detail-label">What to Track</div>
+                            <ul>
+                                <li><code>openclaw.json</code> — main config</li>
+                                <li><code>SOUL.md</code> — agent personality</li>
+                                <li><code>AGENTS.md</code> — multi-agent definitions</li>
+                                <li><code>USER.md</code> — user profile</li>
+                                <li><code>TOOLS.md</code> — tool configuration</li>
+                                <li><code>skills/</code> — all custom skills</li>
+                                <li><code>agents/</code> — per-agent overrides</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="step expandable">Exclude: databases, large binary artifacts
+                        <div class="detail-panel">
+                            <div class="detail-label">.gitignore Contents</div>
+                            <div class="detail-cmd">.env <span class="cmd-comment"># NEVER commit secrets</span><br>memory/*.db<br>*.sqlite<br>*.sqlite-wal<br>*.sqlite-shm<br>plugins/node_modules/<br>*.log</div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Database Backup</h3>
+                <ol class="steps">
+                    <li class="step">Identify DBs to backup: CRM, knowledge base, analytics, business analysis, cron logs, usage logs</li>
+                    <li class="step">On schedule (hourly or daily): create timestamped copies</li>
+                    <li class="step">Upload to Google Drive</li>
+                    <li class="step">Maintain retention policy: last 24 hourly, last 30 daily, last 12 monthly</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Restoration Document</h3>
+                <p>Create a single "restore everything" doc that includes:</p>
+                <ul class="bullet-list">
+                    <li>How to bootstrap a fresh Mac</li>
+                    <li>How to pull code from GitHub</li>
+                    <li>How to pull DBs from Drive</li>
+                    <li>How to restore secrets/connectors</li>
+                    <li>How to verify health checks</li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- Chapter 20: Memory -->
+        <article class="chapter" id="chapter-20">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 20</div>
+                <h2 class="chapter-title">Memory</h2>
+                <p class="chapter-intro">Capture conversations, completed tasks, and mistakes into daily notes, then synthesize weekly into long-term memory.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Daily Notes</h3>
+                <p>Each day, capture:</p>
+                <ul class="bullet-list">
+                    <li>Key interactions and decisions</li>
+                    <li>User preferences discovered</li>
+                    <li>Recurring projects</li>
+                    <li>Mistakes + corrective rules</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Weekly Synthesis</h3>
+                <ol class="steps">
+                    <li class="step expandable">Read all daily notes
+                        <div class="detail-panel">
+                            <div class="detail-cmd">openclaw memory search "daily note" <span class="cmd-comment"># find recent daily notes</span><br>openclaw memory index <span class="cmd-comment"># re-index memory for search</span></div>
+                        </div>
+                    </li>
+                    <li class="step expandable">Extract patterns: writing style preferences, recurring workflows, "don't do X again"
+                        <div class="detail-panel">
+                            <div class="detail-label">What the Synthesis Looks For</div>
+                            <ul>
+                                <li><strong>Preferences</strong>: "User always wants bullet points, not paragraphs"</li>
+                                <li><strong>Corrections</strong>: "Never use em dashes in emails"</li>
+                                <li><strong>Workflows</strong>: "User reviews video pitches on Mondays"</li>
+                                <li><strong>People</strong>: "Sarah at Acme is the primary contact for the partnership"</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="step expandable">Store into long-term memory
+                        <div class="detail-panel">
+                            <div class="detail-label">How It Works</div>
+                            <p>The weekly cron job prompts the agent: "Read all daily notes from this week. Extract stable patterns, preferences, and corrections. Update long-term memory. Remove anything that was temporary."</p>
+                            <div class="detail-cmd">openclaw cron add --name "weekly-synthesis" --schedule "0 9 * * 0" --message "Read all daily notes from this week, extract patterns and preferences, update long-term memory"</div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Learnings Folder</h3>
+                <p>Maintain a dedicated folder for:</p>
+                <ul class="bullet-list">
+                    <li>Corrective patterns</li>
+                    <li>Failure modes</li>
+                    <li>Guardrails</li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- Chapter 21: Development -->
+        <article class="chapter" id="chapter-21">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 21</div>
+                <h2 class="chapter-title">Building OpenClaw</h2>
+                <p class="chapter-intro">Develop primarily in Cursor via SSH, run/verify via Telegram, write tests, commit frequently.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Development Setup</h3>
+                <ol class="steps">
+                    <li class="step expandable">Install <strong>Cursor</strong> on your main machine(s)
+                        <div class="detail-panel">
+                            <div class="detail-label">Why Cursor?</div>
+                            <p>Cursor is a VS Code fork with built-in AI assistance. It supports SSH remote development, letting you edit files on your desk Mac from any laptop. Download from <strong>cursor.com</strong>.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Use Cursor's SSH remote development to connect to the desk Mac
+                        <div class="detail-panel">
+                            <div class="detail-label">Setup Steps</div>
+                            <p>1. In Cursor, press <code>Cmd/Ctrl+Shift+P</code> → "Remote-SSH: Connect to Host"</p>
+                            <p>2. Enter: <code>user@your-mac.tail12345.ts.net</code></p>
+                            <p>3. Open the <code>~/.openclaw</code> folder as your workspace</p>
+                            <p>Now you're editing OpenClaw configs and skills on the desk Mac from your laptop. All file operations happen on the server.</p>
+                        </div>
+                    </li>
+                    <li class="step expandable">Keep OpenClaw repo(s) on the desk Mac:
+                        <ul class="bullet-list">
+                            <li>One main OpenClaw repo</li>
+                            <li>Optional separate repos for major subsystems (e.g., CRM)</li>
+                        </ul>
+                        <div class="detail-panel">
+                            <div class="detail-label">Recommended Structure</div>
+                            <div class="detail-cmd">~/.openclaw/              <span class="cmd-comment"># main config (git tracked)</span><br>  ├── openclaw.json       <span class="cmd-comment"># main config file</span><br>  ├── .env                <span class="cmd-comment"># secrets (gitignored!)</span><br>  ├── SOUL.md             <span class="cmd-comment"># agent personality</span><br>  ├── AGENTS.md           <span class="cmd-comment"># multi-agent definitions</span><br>  ├── USER.md             <span class="cmd-comment"># your profile</span><br>  ├── TOOLS.md            <span class="cmd-comment"># tool config</span><br>  ├── HEARTBEAT.md        <span class="cmd-comment"># check-in behavior</span><br>  ├── skills/             <span class="cmd-comment"># custom & installed skills</span><br>  ├── plugins/            <span class="cmd-comment"># installed plugins</span><br>  ├── agents/             <span class="cmd-comment"># per-agent overrides</span><br>  └── memory/             <span class="cmd-comment"># conversation history</span></div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Development Loop</h3>
+                <div class="workflow">
+                    <div class="workflow-title">🔄 Development Cycle</div>
+                    <div class="workflow-steps">
+                        <span class="workflow-step">Edit in Cursor (SSH)</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Write tests</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Run on desk Mac</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Verify in Telegram</span>
+                        <span class="workflow-arrow">→</span>
+                        <span class="workflow-step">Commit + push</span>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <!-- Chapter 22: Markdown Updates -->
+        <article class="chapter" id="chapter-22">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 22</div>
+                <h2 class="chapter-title">Keeping Markdown Files Updated</h2>
+                <p class="chapter-intro">Prevent drift across markdown instruction files by cross-referencing against best practices daily.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">Create workspace.md</h3>
+                <p>A master reference including:</p>
+                <ul class="bullet-list">
+                    <li>Table of contents</li>
+                    <li>Workspace architecture</li>
+                    <li>Key patterns (SQLite, vector, Telegram topics)</li>
+                    <li>Platform configuration</li>
+                    <li>Model providers</li>
+                    <li>Fallback chains</li>
+                    <li>Plugins/services inventory</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Download Best Practices</h3>
+                <ol class="steps">
+                    <li class="step">Have OpenClaw fetch OpenClaw "best practices" from their site</li>
+                    <li class="step">Store locally (versioned)</li>
+                    <li class="step">Fetch Anthropic Opus prompting guide</li>
+                    <li class="step">Store locally (versioned)</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Daily Cross-Reference Job</h3>
+                <ol class="steps">
+                    <li class="step">Read each markdown instruction file</li>
+                    <li class="step">Compare against OpenClaw best practices</li>
+                    <li class="step">Compare against Opus prompting best practices</li>
+                    <li class="step">Output: what's outdated, what conflicts, suggested rewrites</li>
+                    <li class="step">Detect "overemphasis" patterns (all caps, bold, "CRITICAL!!!")</li>
+                    <li class="step">Recommend simplifying for newer models</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- Chapter 23: System Map -->
+        <article class="chapter" id="chapter-23">
+            <header class="chapter-header">
+                <div class="chapter-number">Chapter 23</div>
+                <h2 class="chapter-title">Put It All Together: The System Map</h2>
+                <p class="chapter-intro">How all the pieces interlock to create a cohesive, autonomous system.</p>
+            </header>
+
+            <section class="section">
+                <h3 class="section-title">The Integrated System</h3>
+                <div class="highlight">
+                    <h3>🎯 Command Center: Telegram</h3>
+                    <p>Your daily interface for everything—queries, notifications, image gen, meeting prep.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="grid-card expandable">
+                        <h4>💬 Slack</h4>
+                        <p>Team collaboration + "make a video idea" trigger</p>
+                        <div class="detail-panel"><p>Locked to 2 channels and your user ID only. Teammates drop links, you tag OpenClaw to trigger the video pipeline. See Chapters 2 and 10.</p></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📚 Knowledge Base</h4>
+                        <p>Shared substrate that feeds video pipeline + supports research</p>
+                        <div class="detail-panel"><p>Drop anything into the KB Telegram topic—URLs, PDFs, articles. It gets chunked, embedded, and made searchable. Used by video ideation, AI council, and ad-hoc research. See Chapter 9.</p></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>👥 CRM</h4>
+                        <p>Relationship substrate feeding meeting prep, todos, business council</p>
+                        <div class="detail-panel"><p>Auto-built from Gmail + Calendar. Powers meeting prep (Chapter 8), task extraction (Chapter 17), and business signals (Chapter 13). Query it naturally: "Who do I know at Google?"</p></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📊 Analytics Tracker</h4>
+                        <p>Feeds insights into business council</p>
+                        <div class="detail-panel"><p>Daily YouTube snapshots + competitor monitoring. Computes growth velocity, CTR trends, and top movers. All fed into the nightly AI council. See Chapter 12.</p></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>💰 Usage Tracker</h4>
+                        <p>Wraps every call to prevent surprise costs</p>
+                        <div class="detail-panel"><p>Every AI/API call is logged with provider, model, tokens, latency, and cost. Ask "how much did I spend this week?" Alerting available for budget thresholds. See Chapter 18.</p>
+                        <div class="detail-cmd">openclaw status --usage <span class="cmd-comment"># quick cost overview</span></div></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>💾 Backups</h4>
+                        <p>Prevents catastrophic loss—code to GitHub, DBs to Drive</p>
+                        <div class="detail-panel"><p>Hourly git commit+push for code. Daily DB dumps to Google Drive with retention policy: 24 hourly, 30 daily, 12 monthly. See Chapter 19.</p></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>📝 Markdown Maintenance</h4>
+                        <p>Prevents instruction drift as system evolves</p>
+                        <div class="detail-panel"><p>Daily cross-reference of your SOUL.md and other instruction files against OpenClaw best practices. Detects outdated patterns, overemphasis, and conflicts. See Chapter 22.</p></div>
+                    </div>
+                    <div class="grid-card expandable">
+                        <h4>🧠 Memory</h4>
+                        <p>Continuous improvement through daily notes → weekly synthesis</p>
+                        <div class="detail-panel"><p>Daily notes capture preferences, mistakes, and decisions. Weekly synthesis distills patterns into long-term memory. OpenClaw literally gets smarter over time. See Chapter 20.</p>
+                        <div class="detail-cmd">openclaw memory status <span class="cmd-comment"># check memory usage</span><br>openclaw memory search "preference" <span class="cmd-comment"># find stored preferences</span></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">The Flywheel Effect</h3>
+                <p>Each component strengthens the others:</p>
+                <ul class="bullet-list">
+                    <li><strong>CRM</strong> enriches meeting prep and task management</li>
+                    <li><strong>Knowledge base</strong> makes video ideation faster and better sourced</li>
+                    <li><strong>Analytics</strong> informs the AI council's recommendations</li>
+                    <li><strong>Usage tracking</strong> keeps costs predictable</li>
+                    <li><strong>Memory</strong> means OpenClaw gets better over time</li>
+                    <li><strong>Backups</strong> mean you never lose progress</li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-logo">OpenClaw Mastery</div>
+            <p class="footer-text">Build once. Run forever. Automate everything.</p>
+        </footer>
+
+    </main>
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker" id="progressTracker"></div>
+
+    <script>
+        // Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const nav = document.getElementById('nav');
+
+        navToggle.addEventListener('click', () => {
+            nav.classList.toggle('open');
+            navToggle.classList.toggle('active');
+        });
+
+        // Close nav when clicking a link (mobile)
+        nav.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    nav.classList.remove('open');
+                    navToggle.classList.remove('active');
+                }
+            });
+        });
+
+        // Active nav link highlighting
+        const chapters = document.querySelectorAll('.chapter');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        chapters.forEach(chapter => observer.observe(chapter));
+
+        // Progress Tracker
+        const progressTracker = document.getElementById('progressTracker');
+        chapters.forEach((chapter, index) => {
+            const dot = document.createElement('a');
+            dot.className = 'progress-dot';
+            dot.href = `#${chapter.id}`;
+            dot.title = `Chapter ${index + 1}`;
+            progressTracker.appendChild(dot);
+        });
+
+        const progressDots = progressTracker.querySelectorAll('.progress-dot');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(chapters).indexOf(entry.target);
+                    progressDots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        chapters.forEach(chapter => progressObserver.observe(chapter));
+
+        // Smooth reveal on scroll
+        const revealElements = document.querySelectorAll('.section, .grid-card, .info-card');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // Expandable click-to-reveal functionality
+        document.querySelectorAll('.expandable').forEach(el => {
+            el.addEventListener('click', function(e) {
+                // Don't toggle if clicking a link or code block inside
+                if (e.target.closest('a, .detail-panel')) return;
+
+                // Handle table rows
+                if (el.tagName === 'TR') {
+                    el.classList.toggle('open');
+                    const detailRow = el.nextElementSibling;
+                    if (detailRow && detailRow.classList.contains('detail-row')) {
+                        detailRow.classList.toggle('open');
+                    }
+                    return;
+                }
+
+                // Handle regular expandable elements (grid-cards, steps, info-cards)
+                el.classList.toggle('open');
+            });
+        });
+
+        // Allow clicking inside detail panels without closing
+        document.querySelectorAll('.detail-panel').forEach(panel => {
+            panel.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+
+        // Copy-to-clipboard for code blocks in detail panels
+        document.querySelectorAll('.detail-cmd').forEach(cmd => {
+            cmd.style.cursor = 'pointer';
+            cmd.title = 'Click to copy';
+            cmd.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const text = cmd.textContent.replace(/# .*/g, '').trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = cmd.style.borderColor;
+                    cmd.style.borderColor = 'var(--accent-primary)';
+                    cmd.style.boxShadow = '0 0 15px rgba(0, 255, 136, 0.3)';
+                    setTimeout(() => {
+                        cmd.style.borderColor = original;
+                        cmd.style.boxShadow = 'none';
+                    }, 800);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
